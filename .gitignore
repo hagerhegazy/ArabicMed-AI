@@ -5,8 +5,7 @@ __pycache__/
 *.pyc
 .venv/
 Agintics/
-vector_store/
 data/raw/
-*.sqlite3
+/*.sqlite3
 chat_history.db
 .cache/
