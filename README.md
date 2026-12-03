@@ -131,12 +131,20 @@ python src/evaluation/run_eval.py --split test --generate --judge    # final num
 
 ## 8. Deployment
 
-Recommended: **Hugging Face Spaces** (free CPU, 16 GB RAM, enough for BGE-M3). Streamlit Community Cloud is too small for BGE-M3 + torch. Build the vector store at startup or commit a small one via Git LFS. Set keys as Space secrets.
+The assistant runs from a fresh clone (section 1). For a public demo we tried free hosts and chose by what the model needs:
+
+| Option | Verdict |
+|---|---|
+| Streamlit Community Cloud | Free, deploys from GitHub; its memory limit may be too small for BGE-M3 + torch |
+| Hugging Face Spaces | 16 GB RAM free, but Docker Spaces were not free for us, so we did not use it |
+| Local + Cloudflare Tunnel | Free, no card, used for live demos: `cloudflared tunnel --url http://localhost:8501` |
+
+We deliberately did **not** ship a Dockerfile: we could not test it on a free host, and an untested file is worse than none.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `LLM_PROVIDER` | `gemini` | `gemini` or `ollama` |
-| `GEMINI_API_KEY` | — | needed for gemini |
-| `STT_PROVIDER` | `groq` | `groq` or local whisper |
-| `GROQ_API_KEY` | — | needed for groq |
-| `EMBEDDING_MODEL` | `BAAI/bge-m3` | rebuild store if changed |
+| `LLM_PROVIDER` | `groq` | `groq`, `gemini` or `ollama` |
+| `LLM_FALLBACK` | `gemini` | used if the main provider fails |
+| `GROQ_API_KEY` / `GEMINI_API_KEY` | — | provider keys (never committed) |
+| `STT_PROVIDER` | `groq` | speech-to-text |
+| `EMBEDDING_MODEL` | `BAAI/bge-m3` | rebuild `vector_store/` if changed |
