@@ -5,6 +5,7 @@ An assistant that answers general medical-knowledge questions **in Arabic**, str
 > It gives knowledge, not diagnosis or treatment advice. In medicine a wrong answer costs more than a refusal, so refusal is treated as a feature and measured like one.
 
 ---
+<img width="1917" height="1132" alt="image" src="https://github.com/user-attachments/assets/9b160c12-82e3-4680-a3c8-241a68ab866b" />
 
 ## 1. Quick start
 
