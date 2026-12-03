@@ -1,0 +1,20 @@
+[
+  {
+    "question": "ما أسباب الإصابة بالسمنة؟",
+    "expected_article": "obesity-and-overweight"
+  },
+  {
+    "question": "ما أعراض مرض السكري؟",
+    "expected_article": "diabetes"
+  },
+  {
+    "question": "ما أسباب ارتفاع ضغط الدم؟",
+    "expected_article": "hypertension"
+  },
+  { "question": "كيف يمكن الوقاية من أمراض القلب؟", 
+    "expected_article": "cardiovascular-diseases-(cvds)" },
+  {
+    "question": "ما أعراض الربو؟",
+    "expected_article": "asthma"
+  }
+]

@@ -1,0 +1,12 @@
+.env
+*.env
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+Agintics/
+vector_store/
+data/raw/
+*.sqlite3
+chat_history.db
+.cache/
